@@ -1,13 +1,18 @@
-﻿using Acheve.AspNetCore.TestHost.Security;
+﻿using System.ComponentModel;
+using System.Security.Claims;
+
+using Acheve.AspNetCore.TestHost.Security;
 using Acheve.TestHost;
-using Orca;
-using Orca.Store.EntityFrameworkCore;
+
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
+
+using Orca;
+using Orca.Store.EntityFrameworkCore;
+
 using Testcontainers.MsSql;
 
 namespace FunctionalTests.Seedwork
@@ -60,7 +65,10 @@ namespace FunctionalTests.Seedwork
                 })
                 .AddMvc();
 
-            var container = new MsSqlBuilder().Build();
+            const string image = "mcr.microsoft.com/mssql/server";
+            const string tag = "2022-CU26-ubuntu-22.04";
+
+            var container = new MsSqlBuilder($"{image}:{tag}").Build();
 
             services.AddSingleton(container);
             services.AddSingleton<IAsyncTestServerLifetime, EntityFrameworkTestServerLifetime>();
